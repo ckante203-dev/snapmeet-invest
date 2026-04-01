@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SnapMeet — Rejoins l'aventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07070F;
+    --surface: #0F0F1C;
+    --surface2: #161625;
+    --border: rgba(255,255,255,0.07);
+    --accent: #FF3CAC;
+    --accent2: #7B2FFF;
+    --gold: #FFD166;
+    --gold2: #F4A261;
+    --text: #F0F0FF;
+    --muted: #6B6B9A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── ORBS ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,60,172,0.18), transparent); top: -80px; right: -60px; }
+  .orb2 { width: 250px; height: 250px; background: radial-gradient(circle, rgba(123,47,255,0.15), transparent); bottom: 20%; left: -80px; animation-delay: -3s; }
+  .orb3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,209,102,0.1), transparent); top: 50%; right: -40px; animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* ── WRAPPER ── */
+  .wrap { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; }
+
+  /* ══════════════════ HERO ══════════════════ */
+  .hero {
+    padding: 50px 24px 40px;
+    text-align: center;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .logo-badge {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 0 24px rgba(255,60,172,0.4);
+  }
+
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,60,172,0.1);
+    border: 1px solid rgba(255,60,172,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s ease 0.1s both;
+  }
+
+  .badge-live span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+
+  .hero-title .grad {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .progress-raised {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .progress-raised span {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 12px rgba(255,60,172,0.5);
+  }
+
+  .progress-stats {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .pstat {
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .pstat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .pstat-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ══════════════════ SECTION LABEL ══════════════════ */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 24px;
+    margin-bottom: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ══════════════════ CARDS PALIERS ══════════════════ */
+  .paliers { padding: 0 24px; margin-bottom: 32px; }
+
+  .palier-card {
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .palier-card:active { transform: scale(0.98); }
+
+  .palier-card.starter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    animation-delay: 0.1s;
+  }
+
+  .palier-card.starter:hover {
+    border-color: rgba(255,60,172,0.3);
+    box-shadow: 0 8px 32px rgba(255,60,172,0.1);
+  }
+
+  .palier-card.founder {
+    background: linear-gradient(135deg, rgba(255,209,102,0.08), rgba(244,162,97,0.06));
+    border: 1px solid rgba(255,209,102,0.25);
+    animation-delay: 0.2s;
+  }
+
+  .palier-card.founder:hover {
+    box-shadow: 0 8px 32px rgba(255,209,102,0.15);
+  }
+
+  /* Glow derrière les cartes */
+  .palier-card.starter::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,60,172,0.12), transparent);
+    pointer-events: none;
+  }
+
+  .palier-card.founder::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,209,102,0.15), transparent);
+    pointer-events: none;
+  }
+
+  .palier-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .palier-emoji { font-size: 32px; margin-bottom: 6px; }
+
+  .palier-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-starter {
+    background: rgba(255,60,172,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(255,60,172,0.25);
+  }
+
+  .badge-founder {
+    background: rgba(255,209,102,0.12);
+    color: var(--gold);
+    border: 1px solid rgba(255,209,102,0.3);
+  }
+
+  .palier-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 2px;
+  }
+
+  .palier-card.starter .palier-price { color: var(--accent); }
+  .palier-card.founder .palier-price { color: var(--gold); }
+
+  .palier-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .palier-perks { list-style: none; }
+
+  .palier-perks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .palier-perks li:last-child { border-bottom: none; }
+
+  .perk-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .palier-card.starter .perk-icon { background: rgba(255,60,172,0.1); }
+  .palier-card.founder .perk-icon { background: rgba(255,209,102,0.1); }
+
+  .palier-cta {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+
+  .palier-card.starter .palier-cta {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255,60,172,0.3);
+  }
+
+  .palier-card.founder .palier-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #1a0a00;
+    box-shadow: 0 6px 20px rgba(255,209,102,0.3);
+  }
+
+  .palier-cta:active { transform: scale(0.97); }
+
+  /* ══════════════════ POURQUOI INVESTIR ══════════════════ */
+  .why { padding: 0 24px; margin-bottom: 32px; }
+
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 10px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .why-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .why-card:nth-child(2) .why-icon { background: linear-gradient(135deg, var(--gold), var(--gold2)); }
+  .why-card:nth-child(3) .why-icon { background: linear-gradient(135deg, #00b4db, #0083b0); }
+  .why-card:nth-child(4) .why-icon { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+  .why-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .why-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ══════════════════ TEMOIGNAGE ══════════════════ */
+  .quote-section {
+    margin: 0 24px 32px;
+    background: linear-gradient(135deg, rgba(255,60,172,0.08), rgba(123,47,255,0.08));
+    border: 1px solid rgba(255,60,172,0.2);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .quote-emoji { font-size: 36px; margin-bottom: 12px; }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .quote-name {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════ STATS ══════════════════ */
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 24px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .stat-card:nth-child(1) { animation-delay: 0.1s; }
+  .stat-card:nth-child(2) { animation-delay: 0.2s; }
+  .stat-card:nth-child(3) { animation-delay: 0.3s; }
+  .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ══════════════════ CTA FINAL ══════════════════ */
+  .cta-section {
+    margin: 0 24px 40px;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .cta-big {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-radius: 18px;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(255,60,172,0.35);
+    transition: all 0.2s;
+    cursor: pointer;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .cta-big:active { transform: scale(0.97); }
+
+  .cta-sub {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cta-sub a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ══════════════════ CONTACT ══════════════════ */
+  .contact-box {
+    margin: 0 24px 32px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .contact-phone {
+    font-family: 'DM Mono', monospace;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .contact-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    transition: all 0.2s;
+  }
+
+  .contact-wa:active { transform: scale(0.97); }
+
+  /* ══════════════════ FOOTER ══════════════════ */
+  .footer {
+    padding: 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .footer strong { color: var(--accent); }
+
+  /* ══════════════════ ANIMATIONS ══════════════════ */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Scroll reveal ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── Urgency banner ── */
+  .urgency {
+    background: linear-gradient(90deg, rgba(255,60,172,0.12), rgba(123,47,255,0.12));
+    border-top: 1px solid rgba(255,60,172,0.2);
+    border-bottom: 1px solid rgba(255,60,172,0.2);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .urgency-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.5s infinite;
+    flex-shrink: 0;
+  }
+
+  /* ── Countdown ── */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .count-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .count-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .count-label {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Investisseurs récents ── */
+  .investors-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .investor-avatars {
+    display: flex;
+  }
+
+  .inv-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    margin-left: -8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .inv-avatar:first-child { margin-left: 0; }
+
+  .inv1 { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+  .inv2 { background: linear-gradient(135deg, var(--gold), var(--gold2)); }
+  .inv3 { background: linear-gradient(135deg, #00b4db, #0083b0); }
+  .inv4 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+  .investors-text {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .investors-text strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- ORBS -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="wrap">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+
+    <div class="logo-row">
+      <div class="logo-badge">💘</div>
+      <div class="logo-name">SnapMeet</div>
+    </div>
+
+    <div class="badge-live">
+      <span></span>
+      Levée de fonds en cours
+    </div>
+
+    <h1 class="hero-title">
+      Investis dans<br>
+      <span class="grad">l'app qui va tout changer</span>
+    </h1>
+
+    <p class="hero-sub">
+      SnapMeet — l'application de rencontres made in Côte d'Ivoire. 
+      Rejoins les fondateurs dès maintenant et récolte les bénéfices.
+    </p>
+
+    <!-- Investisseurs -->
+    <div class="investors-row">
+      <div class="investor-avatars">
+        <div class="inv-avatar inv1">K</div>
+        <div class="inv-avatar inv2">A</div>
+        <div class="inv-avatar inv3">M</div>
+        <div class="inv-avatar inv4">S</div>
+      </div>
+      <div class="investors-text">
+        <strong>12 investisseurs</strong> ont déjà rejoint
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-section">
+      <div class="progress-labels">
+        <span>Fonds collectés</span>
+        <span id="pct">0%</span>
+      </div>
+      <div class="progress-raised">
+        0 F <span>/ objectif 500 000 FCFA</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-stats">
+        <div class="pstat">
+          <div class="pstat-val">12</div>
+          <div class="pstat-label">Investisseurs</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">∞</div>
+          <div class="pstat-label">Potentiel</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">14j</div>
+          <div class="pstat-label">Restants</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown" id="countdown">
+      <div class="count-box">
+        <div class="count-val" id="days">14</div>
+        <div class="count-label">Jours</div>
+      </div>
+      <div class="count-box">
+        <div class="count-val" id="hours">00</div>
+        <div class="count-label">Heures</div>
+      </div>
+      <div class="count-box">
+        <div class="count-val" id="mins">00</div>
+        <div class="count-label">Minutes</div>
+      </div>
+      <div class="count-box">
+        <div class="count-val" id="secs">00</div>
+        <div class="count-label">Secondes</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ URGENCY ══ -->
+  <div class="urgency">
+    <div class="urgency-dot"></div>
+    <span>⚡ Places limitées — <strong>offre valable 14 jours</strong> seulement</span>
+  </div>
+
+  <!-- ══ PALIERS ══ -->
+  <div class="section-label">Choisir ton palier</div>
+
+  <div class="paliers">
+
+    <!-- STARTER -->
+    <div class="palier-card starter">
+      <div class="palier-top">
+        <div>
+          <div class="palier-emoji">🌱</div>
+          <div class="palier-price">5 000 F</div>
+        </div>
+        <div class="palier-badge badge-starter">Starter</div>
+      </div>
+      <div class="palier-title">Investisseur Starter</div>
+      <ul class="palier-perks">
+        <li>
+          <div class="perk-icon">⭐</div>
+          <span>Accès Premium gratuit <strong>3 mois</strong></span>
+        </li>
+        <li>
+          <div class="perk-icon">👤</div>
+          <span>Badge "Early Investor" sur ton profil</span>
+        </li>
+        <li>
+          <div class="perk-icon">📣</div>
+          <span>Groupe VIP investisseurs WhatsApp</span>
+        </li>
+        <li>
+          <div class="perk-icon">📊</div>
+          <span>Rapport mensuel de croissance</span>
+        </li>
+      </ul>
+      <a href="tel:0151455510" class="palier-cta">
+        📲 Investir 5 000 F →
+      </a>
+    </div>
+
+    <!-- FOUNDER -->
+    <div class="palier-card founder">
+      <div class="palier-top">
+        <div>
+          <div class="palier-emoji">👑</div>
+          <div class="palier-price">10 000 F</div>
+        </div>
+        <div class="palier-badge badge-founder">Fondateur</div>
+      </div>
+      <div class="palier-title">Investisseur Fondateur</div>
+      <ul class="palier-perks">
+        <li>
+          <div class="perk-icon">♾️</div>
+          <span>Accès Premium gratuit <strong>à VIE</strong></span>
+        </li>
+        <li>
+          <div class="perk-icon">👑</div>
+          <span>Badge "Fondateur" doré permanent</span>
+        </li>
+        <li>
+          <div class="perk-icon">💰</div>
+          <span>Partage des bénéfices futurs</span>
+        </li>
+        <li>
+          <div class="perk-icon">📣</div>
+          <span>Groupe VIP fondateurs privé</span>
+        </li>
+        <li>
+          <div class="perk-icon">🚀</div>
+          <span>Nom dans les crédits de l'app</span>
+        </li>
+        <li>
+          <div class="perk-icon">🎯</div>
+          <span>Vote sur les futures fonctionnalités</span>
+        </li>
+      </ul>
+      <a href="tel:0151455510" class="palier-cta">
+        👑 Devenir Fondateur →
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ══ POURQUOI ══ -->
+  <div class="section-label reveal">Pourquoi investir</div>
+
+  <div class="why">
+    <div class="why-card reveal">
+      <div class="why-icon">🌍</div>
+      <div>
+        <div class="why-title">Marché énorme en Afrique</div>
+        <div class="why-desc">Plus de 500 millions de jeunes africains. Aucune app de rencontre locale dominante. SnapMeet est la première solution made in Côte d'Ivoire.</div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💡</div>
+      <div>
+        <div class="why-title">Déjà en développement</div>
+        <div class="why-desc">L'app existe, elle est testée, elle fonctionne. Tu n'investis pas dans une idée — tu investis dans un produit réel avec des vrais utilisateurs.</div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">📈</div>
+      <div>
+        <div class="why-title">Modèle Premium rentable</div>
+        <div class="why-desc">Comme Tinder Gold — les abonnements Premium génèrent des revenus récurrents. Chaque 100 abonnés = revenus stables mensuels.</div>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🤝</div>
+      <div>
+        <div class="why-title">Investissement de proximité</div>
+        <div class="why-desc">Tu connais le fondateur. Tu peux suivre l'évolution en temps réel. La transparence totale, pas comme les grands fonds anonymes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STATS ══ -->
+  <div class="section-label reveal">Le potentiel</div>
+
+  <div class="stats">
+    <div class="stat-card reveal">
+      <div class="stat-val">500M+</div>
+      <div class="stat-label">Jeunes africains connectés</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-val">0</div>
+      <div class="stat-label">App de rencontre locale dominante</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-val">4B$</div>
+      <div class="stat-label">Marché mondial des apps de rencontre</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-val">v1.0.4</div>
+      <div class="stat-label">Version en cours — déjà live ✅</div>
+    </div>
+  </div>
+
+  <!-- ══ QUOTE ══ -->
+  <div class="quote-section reveal">
+    <div class="quote-emoji">💬</div>
+    <p class="quote-text">
+      "Tinder a démarré avec 0 utilisateurs. En 2 ans, ils valaient 1 milliard. SnapMeet a ce potentiel — mais pour nous, les Africains."
+    </p>
+    <div class="quote-name">— Kante Cheik Oumar, Fondateur SnapMeet</div>
+  </div>
+
+  <!-- ══ CTA FINAL ══ -->
+  <div class="section-label reveal">Rejoins-nous maintenant</div>
+
+  <div class="cta-section reveal">
+    <a href="tel:0151455510" class="cta-big">
+      💘 Je veux investir dans SnapMeet
+    </a>
+    <p class="cta-sub">
+      Appelle ou WhatsApp le <a href="tel:0151455510">01 51 45 55 10</a>
+    </p>
+  </div>
+
+  <!-- ══ CONTACT ══ -->
+  <div class="contact-box reveal">
+    <div class="contact-label">Nous contacter directement</div>
+    <div class="contact-phone">01 51 45 55 10</div>
+    <a href="https://wa.me/2250151455510" class="contact-wa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.134.558 4.135 1.535 5.873L.057 23.884l6.194-1.624A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.006-1.368l-.36-.214-3.677.964.982-3.587-.234-.369A9.79 9.79 0 012.18 12C2.18 6.57 6.57 2.18 12 2.18c5.43 0 9.82 4.39 9.82 9.82 0 5.43-4.39 9.818-9.82 9.818z"/>
+      </svg>
+      Écrire sur WhatsApp
+    </a>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <strong>SnapMeet</strong> — Rencontre. Connecte. Vis.<br>
+    © 2026 · Made in Côte d'Ivoire 🇨🇮<br>
+    <br>
+    <small>Investissement participatif · Montants non remboursables · Bénéfices selon performance</small>
+  </div>
+
+</div>
+
+<script>
+  // ── Progress bar animation ──
+  setTimeout(() => {
+    const fill = document.getElementById('progressFill');
+    const pct = document.getElementById('pct');
+    // Simule 8% collecté (ajuste selon réalité)
+    const target = 8;
+    fill.style.width = target + '%';
+    pct.textContent = target + '%';
+  }, 500);
+
+  // ── Countdown (14 jours depuis maintenant) ──
+  const endDate = new Date();
+  endDate.setDate(endDate.getDate() + 14);
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = endDate - now;
+    if (diff <= 0) return;
+
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('mins').textContent = String(m).padStart(2, '0');
+    document.getElementById('secs').textContent = String(s).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
